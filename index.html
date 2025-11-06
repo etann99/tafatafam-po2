@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tafatafam-po - Échanges de cœur</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Header with Emergency Banner -->
+    <header class="sticky-header" id="stickyHeader" style="display: none;">
+        <div class="emergency-banner">
+            <span class="emergency-icon">🚨</span>
+            <span class="emergency-text">Besoin d'aide immédiatement ?</span>
+            <button onclick="showSection('resources'); return false;" class="emergency-link">Accéder aux ressources →</button>
+        </div>
+    </header>
+    <!-- Landing Page -->
+    <section id="landing-page" class="page active">
+        <div class="landing-container">
+            <div class="landing-content">
+                <h1 class="logo-title">Tafatafam-po</h1>
+                <p class="subtitle">Échanges de cœur - Comprendre l'amour pour mieux vivre</p>
+                <div class="tagline">
+                    <h2>Une plateforme d'éducation affective pour les jeunes</h2>
+                    <p>Déconstruire les mythes, construire des relations saines</p>
+                </div>
+                <div class="intro-text">
+                    <p>De 13 à 25 ans, apprends à comprendre l'amour au-delà des mythes et des illusions</p>
+                </div>
+                <button id="startBtn" class="btn btn--primary btn--lg">Commencer mon parcours</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Onboarding Page -->
+    <section id="onboarding-page" class="page">
+        <div class="container">
+            <div class="onboarding-container">
+                <h2>Créer mon profil</h2>
+                <p class="onboarding-intro">Pour personnaliser ton expérience, parle-nous un peu de toi</p>
+                
+                <form id="onboarding-form" class="onboarding-form">
+                    <div class="form-group">
+                        <label class="form-label">Genre</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="genre" value="Homme" required>
+                                <span>Homme</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="genre" value="Femme" required>
+                                <span>Femme</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="genre" value="Autre" required>
+                                <span>Autre</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Statut relationnel</label>
+                        <select name="statut" class="form-control" required>
+                            <option value="">Sélectionne ton statut</option>
+                            <option value="celibataire-sans">Célibataire sans expérience</option>
+                            <option value="celibataire-avec">Célibataire avec expériences passées</option>
+                            <option value="couple-trad">En couple (relation traditionnelle)</option>
+                            <option value="couple-ameliorer">En couple (cherche à améliorer)</option>
+                            <option value="marie">Marié(e)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Âge</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="age" value="13-16" required>
+                                <span>13-16 ans</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="age" value="17-20" required>
+                                <span>17-20 ans</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="age" value="21-25" required>
+                                <span>21-25 ans</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full-width">Continuer vers mon tableau de bord</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="mainNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <!-- V3.5 SIMPLIFIED ACCUEIL -->
+            <section data-section="accueil" id="accueilSection">
+              <div class="accueil-container">
+                
+                <!-- Welcome Message -->
+                <div class="welcome-section">
+                  <h1>Bienvenue sur Tafatafam-po</h1>
+                  <p id="welcomeGreeting">Prêt(e) à explorer et comprendre l'amour ?</p>
+                </div>
+                
+                <!-- Philosophy Message -->
+                <div class="philosophy-box">
+                  <h2>💙 Notre Approche</h2>
+                  <p><strong>Tu es maître de ta vie.</strong> Nous sommes là comme un Tantsoroka (guide).</p>
+                  <p>Les barres et badges ne valent rien si tu ne les appliques pas. L'important, c'est ce que tu en fais.</p>
+                </div>
+                
+                <!-- Progress Visualization -->
+                <div class="progress-section">
+                  <h2>🎯 Maturité Relationnelle Globale</h2>
+                  <div id="progressDisplay" class="progress-display"></div>
+                </div>
+                
+                <!-- Quick Action -->
+                <div class="quick-action">
+                  <button class="cta-button" onclick="showSection('modules')">
+                    📚 Voir Mes Modules →
+                  </button>
+                </div>
+                
+              </div>
+            </section>
+        </main>
+    </section>
+
+    <!-- Modules List Page -->
+    <section id="modules-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="modulesNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Tous les Modules</h1>
+            <div class="module-filters">
+                <button class="btn btn--secondary btn--sm filter-btn active" onclick="filterModules('all')">Tous</button>
+                <button class="btn btn--secondary btn--sm filter-btn" onclick="filterModules('completed')">Terminés</button>
+                <button class="btn btn--secondary btn--sm filter-btn" onclick="filterModules('in-progress')">En cours</button>
+            </div>
+            <div id="all-modules-list"></div>
+        </main>
+    </section>
+
+    <!-- Module Detail Page -->
+    <section id="module-detail-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="moduleDetailNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div class="module-detail" id="module-content"></div>
+        </main>
+    </section>
+
+    <!-- Evaluation Page -->
+    <section id="evaluation-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="evaluationNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Tests &amp; Évaluation</h1>
+            <p class="page-intro">Évalue ta compréhension et tes compétences relationnelles</p>
+
+            <div class="tests-grid">
+                <div class="card test-card">
+                    <div class="card__body">
+                        <h3>Test de Lucidité Amoureuse</h3>
+                        <p>20 questions pour mesurer ta compréhension des mécanismes de l'amour</p>
+                        <div class="test-info">
+                            <span class="test-duration">⏱️ 15 minutes</span>
+                            <span class="test-questions">📝 20 questions</span>
+                        </div>
+                        <button class="btn btn--primary" onclick="startTest('lucidite')">Commencer le test</button>
+                    </div>
+                </div>
+
+                <div class="card test-card">
+                    <div class="card__body">
+                        <h3>Test d'Éthique Relationnelle</h3>
+                        <p>15 questions sur tes valeurs et comportements en relation</p>
+                        <div class="test-info">
+                            <span class="test-duration">⏱️ 12 minutes</span>
+                            <span class="test-questions">📝 15 questions</span>
+                        </div>
+                        <button class="btn btn--primary" onclick="startTest('ethique')">Commencer le test</button>
+                    </div>
+                </div>
+
+                <div class="card test-card">
+                    <div class="card__body">
+                        <h3>Auto-évaluation de Relation</h3>
+                        <p>Pour les personnes en couple : évalue la santé de ta relation</p>
+                        <div class="test-info">
+                            <span class="test-duration">⏱️ 10 minutes</span>
+                            <span class="test-questions">📝 12 questions</span>
+                        </div>
+                        <button class="btn btn--primary" onclick="startTest('relation')">Commencer le test</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="test-results-section" class="test-results" style="display: none;">
+                <div class="card">
+                    <div class="card__body">
+                        <h2>Résultats du Test</h2>
+                        <div id="test-results-content"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Test Taking Page -->
+    <section id="test-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="testNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <div id="test-content"></div>
+        </main>
+    </section>
+
+    <!-- Profile Page -->
+    <section id="profile-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="profileNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Mon Profil</h1>
+            <div class="profile-container">
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Informations</h3>
+                        <div class="profile-info" id="profile-info"></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Statistiques</h3>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-modules">0</span>
+                                <span class="stat-label">Modules terminés</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-tests">0</span>
+                                <span class="stat-label">Tests réussis</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-value" id="stat-score">0</span>
+                                <span class="stat-label">Score de lucidité</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card__body">
+                        <h3>Badges &amp; Réussites</h3>
+                        <div class="badges-grid" id="badges-grid">
+                            <p class="text-muted">Continue ton parcours pour débloquer des badges !</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Myths Page -->
+    <section id="myths-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="mythsNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Idées Reçues sur l'Amour</h1>
+            <p class="page-intro">Déconstruisons ensemble les mythes qui nous empêchent de vivre des relations saines.</p>
+            
+            <div id="myths-container"></div>
+            
+            <div class="card" style="margin-top: 32px;">
+                <div class="card__body">
+                    <h3>Tu as entendu un mythe ?</h3>
+                    <p>Partage-le avec nous et notre équipe créera une réponse.</p>
+                    <button class="btn btn--primary" onclick="openMythSubmission()">Soumettre un mythe</button>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Conseils Page -->
+    <section id="conseils-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="conseilsNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Besoin de Conseils ?</h1>
+            <p class="page-intro">Pose ta question de manière anonyme. Notre équipe te répondra par email sous 48-72h.</p>
+            
+            <div class="card">
+                <div class="card__body">
+                    <h3>Poser ma question</h3>
+                    <form id="conseils-form" class="conseils-form">
+                        <div class="form-group">
+                            <label class="form-label">Ta situation ou question *</label>
+                            <textarea name="question" class="form-control" rows="6" minlength="50" maxlength="2000" placeholder="Décris ta situation..." required></textarea>
+                            <small class="form-hint">Minimum 50 caractères, maximum 2000</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Ton statut relationnel *</label>
+                            <select name="statut" class="form-control" required>
+                                <option value="">Sélectionne ton statut</option>
+                                <option value="celibataire-sans">Célibataire sans expérience</option>
+                                <option value="celibataire-avec">Célibataire avec expériences passées</option>
+                                <option value="couple">En couple</option>
+                                <option value="marie">Marié(e)</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email pour recevoir la réponse *</label>
+                            <input type="email" name="email" class="form-control" placeholder="ton@email.com" required>
+                            <small class="form-hint">Ton anonymat est garanti 🔒</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="anonyme" checked>
+                                <span>Rester anonyme (recommandé)</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="publication">
+                                <span>Autoriser la publication anonyme dans la FAQ</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--full-width">Envoyer ma question</button>
+                    </form>
+                    
+                    <div id="conseils-confirmation" class="confirmation-message" style="display: none;">
+                        <h3>✅ Ta question a été envoyée</h3>
+                        <p>Réponse attendue : 48-72h par email</p>
+                        <p>Ton anonymat est garanti 🔒</p>
+                        <button class="btn btn--secondary" onclick="resetConseilsForm()">Poser une autre question</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h2 style="margin-top: 48px; margin-bottom: 24px;">FAQ Réelle</h2>
+            <p class="page-intro">Questions posées par d'autres jeunes comme toi, réponses directes de notre équipe.</p>
+            <div id="faq-container"></div>
+        </main>
+    </section>
+
+    <!-- Events Page -->
+    <section id="events-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="eventsNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Événements &amp; Rencontres</h1>
+            <p class="page-intro">Participe à nos conférences, ateliers et webinaires pour approfondir ta compréhension.</p>
+            
+            <h2>Prochains événements</h2>
+            <div id="events-container"></div>
+            
+            <h2 style="margin-top: 48px;">Événements passés</h2>
+            <p class="page-intro">Les replays des événements précédents sont disponibles.</p>
+            <div class="card">
+                <div class="card__body">
+                    <p>Les replays seront bientôt disponibles ici.</p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- About Page -->
+    <section id="about-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="aboutNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>À Propos de Tafatafam-po</h1>
+            
+            <div class="card">
+                <div class="card__body">
+                    <h3>Notre Philosophie</h3>
+                    <p class="philosophy-text">"Tafatafam-po n'est pas une solution à vos problèmes. <strong>Vous êtes maître de votre vie.</strong> Nous sommes là comme un <em>Tantsoroka</em> (guide/accompagnateur). Les chiffres et badges ne valent rien si vous ne les appliquez pas."</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>Notre Mission</h3>
+                    <p>Tafatafam-po ("Échanges de cœur" en malgache) est une plateforme d'éducation affective conçue pour les jeunes de 13 à 25 ans à Madagascar.</p>
+                    <p>Notre objectif : déconstruire les mythes autour de l'amour et aider les jeunes à bâtir des relations saines, authentiques et épanouissantes.</p>
+                    <p><strong>Nous ne prétendons pas tout résoudre.</strong> Nous sommes ici pour t'aider à penser clairement, mais c'est toi qui décides de ta vie.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>Notre Approche</h3>
+                    <p>Nous combinons :</p>
+                    <ul>
+                        <li>Des connaissances scientifiques (biologie, psychologie, neurosciences)</li>
+                        <li>Une analyse critique des constructions culturelles</li>
+                        <li>Une compréhension du contexte malgache contemporain</li>
+                        <li>Des outils pratiques pour la vie quotidienne</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>Pourquoi cette plateforme ?</h3>
+                    <p>À Madagascar, l'éducation affective et sexuelle reste limitée. Les jeunes construisent leur vision de l'amour à travers :</p>
+                    <ul>
+                        <li>Les réseaux sociaux (notamment Facebook)</li>
+                        <li>Les séries romantiques</li>
+                        <li>Les traditions parfois contradictoires</li>
+                    </ul>
+                    <p>Ces sources perpétuent souvent des mythes et des dynamiques toxiques. Tafatafam-po offre une alternative basée sur la lucidité et le respect.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>Qui sommes-nous ?</h3>
+                    <p>Cette plateforme a été créée par une équipe passionnée d'anthropologie culturelle et de santé mentale, consciente des défis relationnels uniques que vivent les jeunes malgaches aujourd'hui.</p>
+                    <p>Nous combinons recherche scientifique, compréhension culturelle et empathie authentique.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>Contact</h3>
+                    <p>Pour toute question ou suggestion :</p>
+                    <p>📧 contact@tafatafampo.mg</p>
+                    <p>📱 Facebook : @TafatafampoMG</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <h3>Confidentialité &amp; Mentions Légales</h3>
+                    <p>Tes données sont protégées. Nous ne vendons rien.</p>
+                    <a href="#" onclick="showPage('privacy-page'); return false;" class="btn btn--secondary">Lire notre politique de confidentialité</a>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card__body">
+                    <h3>Disclaimer Important</h3>
+                    <p>⚠️ Tafatafam-po est une plateforme <strong>éducative</strong>, pas thérapeutique.</p>
+                    <p>Nous ne remplaçons pas un psychologue, un conseiller ou un travailleur social professionnel.</p>
+                    <p>En cas de crise ou de situation d'urgence, contacte immédiatement les ressources d'aide listées en bas de page.</p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Resources Page -->
+    <section id="resources-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="resourcesNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>🚨 Ressources d'Urgence</h1>
+            <p class="page-intro" style="color: var(--rouge-doux); font-weight: 600; font-size: 18px;">Si tu vis une situation de danger, de violence, de harcèlement ou d'abus, ces ressources sont là pour toi. Tu n'es pas seul(e).</p>
+            
+            <div class="card" style="border: 3px solid var(--rouge-doux); background: linear-gradient(135deg, rgba(255, 107, 122, 0.1) 0%, rgba(232, 91, 138, 0.05) 100%);">
+                <div class="card__body">
+                    <h2 style="color: var(--rouge-doux); margin-bottom: 24px;">⚠️ En Cas de Danger Immédiat</h2>
+                    <p style="font-size: 18px; font-weight: 600; margin-bottom: 16px;">Si tu es en danger maintenant, contacte immédiatement :</p>
+                    <div class="emergency-contact-grid">
+                        <div class="emergency-contact-card">
+                            <div class="contact-icon">🚔</div>
+                            <h3>Police</h3>
+                            <a href="tel:117" class="contact-number">117</a>
+                            <p>Urgences 24/7</p>
+                        </div>
+                        <div class="emergency-contact-card">
+                            <div class="contact-icon">📞</div>
+                            <h3>Hotline d'Urgence</h3>
+                            <a href="tel:+26120XXXXXXX" class="contact-number">+261 20 XXX XXX</a>
+                            <p>Ligne d'écoute 24/7</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 48px; margin-bottom: 24px;">💬 Écoute &amp; Conseil</h2>
+            <div class="resources-grid">
+                <div class="card resource-card">
+                    <div class="card__body">
+                        <h3>💻 Chat Anonyme</h3>
+                        <p>Parle à un conseiller en toute confidentialité</p>
+                        <p><strong>Horaires:</strong> Lun-Ven 9h-18h</p>
+                        <a href="https://example.com/chat" target="_blank" class="btn btn--primary btn--full-width" style="margin-top: 16px;">Ouvrir le chat</a>
+                    </div>
+                </div>
+                
+                <div class="card resource-card">
+                    <div class="card__body">
+                        <h3>📧 Email Confidentiel</h3>
+                        <p>Envoie ta situation par email, réponse garantie sous 48h</p>
+                        <p><strong>Email:</strong> urgence@tafatafampo.mg</p>
+                        <a href="mailto:urgence@tafatafampo.mg" class="btn btn--secondary btn--full-width" style="margin-top: 16px;">Envoyer un email</a>
+                    </div>
+                </div>
+                
+                <div class="card resource-card">
+                    <div class="card__body">
+                        <h3>🧠 Soutien Psychologique</h3>
+                        <p>Psychologues disponibles pour écoute et conseil</p>
+                        <p><strong>Tel:</strong> +261 20 YYY YYY</p>
+                        <p><strong>Horaires:</strong> Lun-Sam 8h-20h</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 48px; margin-bottom: 24px;">🏠 Hébergement &amp; Sécurité</h2>
+            <div class="resources-grid">
+                <div class="card resource-card">
+                    <div class="card__body">
+                        <h3>🏛️ Refuge Rado</h3>
+                        <p>Hébergement sécurisé pour personnes en danger</p>
+                        <p><strong>Adresse:</strong> Rue XXX, Antananarivo</p>
+                        <p><strong>Tel:</strong> +261 20 ZZZ ZZZ</p>
+                        <p><strong>Disponible:</strong> 24/7</p>
+                    </div>
+                </div>
+                
+                <div class="card resource-card">
+                    <div class="card__body">
+                        <h3>👥 Centre d'Accueil Féminin</h3>
+                        <p>Accueil et accompagnement pour femmes en difficulté</p>
+                        <p><strong>Adresse:</strong> Avenue YYY, Antananarivo</p>
+                        <p><strong>Tel:</strong> +261 20 AAA AAA</p>
+                        <p><strong>Horaires:</strong> Lun-Ven 8h-17h</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 48px; margin-bottom: 24px;">⚖️ Aide Juridique</h2>
+            <div class="resources-grid">
+                <div class="card resource-card">
+                    <div class="card__body">
+                        <h3>📜 Consultation Juridique Gratuite</h3>
+                        <p>Conseils sur tes droits et les démarches légales</p>
+                        <p><strong>Tel:</strong> +261 20 BBB BBB</p>
+                        <p><strong>Permanence:</strong> Mer 14h-18h, Sam 9h-12h</p>
+                    </div>
+                </div>
+                
+                <div class="card resource-card">
+                    <div class="card__body">
+                        <h3>👮 Protection des Mineurs</h3>
+                        <p>Service spécialisé pour les jeunes de moins de 18 ans</p>
+                        <p><strong>Tel:</strong> +261 20 CCC CCC</p>
+                        <p><strong>Disponible:</strong> 24/7</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 48px; background: linear-gradient(135deg, rgba(45, 156, 255, 0.1) 0%, rgba(123, 75, 168, 0.1) 100%);">
+                <div class="card__body">
+                    <h3>🔒 Confidentialité Garantie</h3>
+                    <p>Toutes ces ressources respectent ta confidentialité. Tes informations personnelles ne seront jamais partagées sans ton consentement explicite.</p>
+                    <p style="margin-top: 16px; font-weight: 600;">Tu as le droit à la sécurité. Tu as le droit d'être protégé(e). Tu mérites de l'aide.</p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+    <!-- Privacy & Terms Page -->
+    <section id="privacy-page" class="page">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-logo">Tafatafam-po</h3>
+            </div>
+            <ul class="nav-menu" id="privacyNav">
+                <!-- Navigation will be rendered by JS -->
+            </ul>
+        </nav>
+
+        <main class="main-content">
+            <h1>Confidentialité &amp; Conditions d'Utilisation</h1>
+            
+            <div class="card">
+                <div class="card__body">
+                    <h3>🔒 Politique de Confidentialité</h3>
+                    <p><strong>Ton anonymat est sacré.</strong> Voici comment nous protégeons tes données :</p>
+                    <ul>
+                        <li>Aucune donnée n'est vendue ou partagée avec des tiers</li>
+                        <li>Les questions soumises de manière anonyme le restent</li>
+                        <li>Tes progressions et réponses restent privées</li>
+                        <li>Pas de tracking publicitaire</li>
+                        <li>Tu peux demander la suppression de tes données à tout moment</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>📋 Conditions d'Utilisation</h3>
+                    <p><strong>Simple et direct :</strong></p>
+                    <ul>
+                        <li>Tafatafam-po est gratuit et le restera</li>
+                        <li>Le contenu est éducatif, pas thérapeutique</li>
+                        <li>Utilise la plateforme de manière respectueuse</li>
+                        <li>Ne partage pas de contenu inapproprié ou offensant</li>
+                        <li>Les conseils donnés ne remplacent pas un professionnel de santé</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>⚕️ Disclaimer Médical</h3>
+                    <p><strong>Important à comprendre :</strong></p>
+                    <p>Tafatafam-po est une plateforme d'<strong>éducation affective</strong>, pas un service de santé mentale ou de thérapie.</p>
+                    <ul>
+                        <li>Nous ne sommes pas des psychologues ou thérapeutes</li>
+                        <li>Nos conseils sont basés sur des connaissances générales</li>
+                        <li>En cas de crise grave, contacte un professionnel</li>
+                        <li>Nous ne diagnostiquons pas de troubles mentaux</li>
+                        <li>Utilise nos ressources comme complément, pas remplacement</li>
+                    </ul>
+                    <p style="margin-top: 16px; color: var(--rouge-doux); font-weight: 600;">Si tu es en danger ou en crise : contacte immédiatement les ressources d'urgence.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card__body">
+                    <h3>📧 Contact</h3>
+                    <p>Questions sur nos politiques ?</p>
+                    <p>Email : <a href="mailto:privacy@tafatafampo.mg">privacy@tafatafampo.mg</a></p>
+                </div>
+            </div>
+        </main>
+    </section>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
